@@ -6,6 +6,12 @@ Atmos is a modern, responsive weather application built with **Next.js, React, a
 
 From glowing sunshine and drifting clouds to rainfall, snowfall, and thunderstorms, Atmos brings weather conditions to life through dynamic visual experiences.
 
+## 🌐 Live Demo
+
+**Website:** https://atmoswebapp.netlify.app/
+
+Explore Atmos directly in your browser. No installation is required.
+
 ---
 
 ## ✨ Features
@@ -195,7 +201,7 @@ git clone https://github.com/redux-next/AtmosWeb.git
 cd AtmosWeb
 ```
 
-Replace `YOUR_USERNAME` with your GitHub username.
+If you use a fork, replace the repository URL with your fork's URL.
 
 ### 2. Install Dependencies
 
@@ -284,7 +290,7 @@ Do not commit `.env.local` to GitHub.
 
 ## 📱 Android Integration
 
-Atmos also has a companion Android application built using React Native and Expo.
+Atmos also has a companion Android application built using **Expo and React Native**.
 
 The Android application communicates with the deployed Atmos Next.js API.
 
