@@ -3,10 +3,10 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { AnimatePresence, motion } from "framer-motion";
 import {
-  Activity, ArrowDown, ArrowUp, ArrowUpRight, Cloud, CloudDrizzle, CloudFog,
-  CloudLightning, CloudRain, CloudSnow, Compass, Droplets, Gauge, LocateFixed,
-  MapPin, Moon, Search, Sun, Sunrise, Sunset, Thermometer, Wind, Eye,
-  RefreshCw, Umbrella, X, CalendarDays
+  ArrowDown, ArrowUp, Cloud, CloudDrizzle, CloudFog,
+  CloudLightning, CloudRain, CloudSnow, Droplets, Gauge, LocateFixed,
+  MapPin, Search, Sun, Sunrise, Sunset, Thermometer, Wind, Eye,
+  RefreshCw, X, CalendarDays
 } from "lucide-react";
 import type { WeatherResponse, Day, Hour } from "@/lib/weather";
 
@@ -179,7 +179,7 @@ export default function WeatherApp() {
                 </motion.div>
               </AnimatePresence>
               <p className="hero-description">{current.is_day ? "A little moment in the sunshine." : "The sky has its own quiet rhythm tonight."} <span>Make the most of it.</span></p>
-              <div className="high-low"><span><ArrowUp size={15} /> {temperature(forecast[0]?.day.maxtemp_c ?? current.temp_c, forecast[0]?.day.maxtemp_f ?? current.temp_f)}</span><span><ArrowDown size={15} /> {temperature(forecast[0]?.day.mintemp_c ?? current.temp_c, forecast[0]?.day.mintemp_f ?? current.temp_f)}</span><small>Today's high / low</small></div>
+              <div className="high-low"><span><ArrowUp size={15} /> {temperature(forecast[0]?.day.maxtemp_c ?? current.temp_c, forecast[0]?.day.maxtemp_f ?? current.temp_f)}</span><span><ArrowDown size={15} /> {temperature(forecast[0]?.day.mintemp_c ?? current.temp_c, forecast[0]?.day.mintemp_f ?? current.temp_f)}</span><small>Today&apos;s high / low</small></div>
             </div>
             <div className="hero-art" aria-hidden="true"><motion.div className="hero-orbit orbit-one" animate={{ rotate: 360 }} transition={{ duration: 70, repeat: Infinity, ease: "linear" }} /><motion.div className="hero-orbit orbit-two" animate={{ rotate: -360 }} transition={{ duration: 95, repeat: Infinity, ease: "linear" }} /><motion.div className="hero-weather-icon" animate={{ y: [0, -12, 0], rotate: [-2, 2, -2] }} transition={{ duration: 6, repeat: Infinity, ease: "easeInOut" }}>{weatherIcon(current.condition.text, 110)}</motion.div></div>
           </section>
@@ -221,7 +221,7 @@ export default function WeatherApp() {
           </section>
           {data.alerts?.alert?.length ? <section className="alert-card"><CloudLightning size={18} /><div><b>Weather alert</b><span>{data.alerts.alert[0].headline || data.alerts.alert[0].event || "An active weather alert has been issued."}</span></div></section> : null}
           <footer className="footer"><span>ATMOS <i>·</i> WEATHER, IN MOTION</span><span>Updated {updatedTime || "just now"} <i>·</i> Data by WeatherAPI.com</span></footer>
-        </> : !loading && <div className="empty-state"><Cloud size={38} /><h2>We couldn't read the sky.</h2><p>Check your connection or try another location.</p><button className="primary-button" onClick={() => void loadWeather(DEFAULT_LOCATION)}>Try again</button></div>}
+        </> : !loading && <div className="empty-state"><Cloud size={38} /><h2>We couldn&apos;t read the sky.</h2><p>Check your connection or try another location.</p><button className="primary-button" onClick={() => void loadWeather(DEFAULT_LOCATION)}>Try again</button></div>}
       </div>
     </main>
   );
